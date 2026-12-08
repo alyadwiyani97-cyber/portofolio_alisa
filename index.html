@@ -1,0 +1,940 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Alisa Susanti — XI RPL Portfolio | A Journey of Knowledge, Care & Impact</title>
+
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS v3 CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+          colors: {
+            navy: {
+              900: '#0A192F',
+              800: '#112240',
+              700: '#1D3557',
+            },
+            skysoft: {
+              100: '#F0F9FF',
+              200: '#E0F2FE',
+              300: '#BAE6FD',
+              400: '#7DD3FC',
+              500: '#38BDF8',
+              600: '#0284C7',
+            },
+            pastel: {
+              bg: '#F8FBFF',
+              blue: '#EBF4FF',
+              accent: '#60A5FA',
+            },
+          },
+          boxShadow: {
+            'soft': '0 10px 30px -10px rgba(10, 25, 47, 0.08)',
+            'soft-lg': '0 20px 45px -15px rgba(2, 132, 199, 0.16)',
+            'glow': '0 0 25px rgba(56, 189, 248, 0.25)',
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+
+  <style>
+    /* Custom Styling & Smooth Reveal Animations */
+    body {
+      background-color: #F8FBFF;
+      color: #0A192F;
+      overflow-x: hidden;
+    }
+
+    .glass-nav {
+      background: rgba(255, 255, 255, 0.78);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(186, 230, 253, 0.55);
+    }
+
+    .glass-card {
+      background: rgba(255, 255, 255, 0.84);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(224, 242, 254, 0.95);
+    }
+
+    .hero-gradient {
+      background:
+        radial-gradient(circle at 12% 18%, rgba(186, 230, 253, 0.58) 0%, transparent 42%),
+        radial-gradient(circle at 88% 12%, rgba(224, 242, 254, 0.88) 0%, transparent 45%),
+        radial-gradient(circle at 75% 82%, rgba(125, 211, 252, 0.3) 0%, transparent 40%),
+        linear-gradient(180deg, #F0F9FF 0%, #F8FBFF 55%, #FFFFFF 100%);
+    }
+
+    /* Scroll Reveal States */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Progress bar fill animation */
+    .skill-fill {
+      width: 0%;
+      transition: width 1.1s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Project card subtle lift */
+    .project-card {
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+                  box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 0.35s ease;
+    }
+
+    .project-card:hover {
+      transform: translateY(-6px);
+      border-color: #7DD3FC;
+    }
+
+    /* Active nav link indicator */
+    .nav-link.active {
+      color: #0284C7;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-skysoft-200 selection:text-navy-900">
+
+  <!-- ==================== NAVBAR ==================== -->
+  <header id="navbar" class="glass-nav fixed top-0 inset-x-0 z-50 transition-all duration-300">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 md:h-20">
+        <!-- Brand Logo -->
+        <a href="#hero" class="flex items-center gap-2.5 group">
+          <span class="w-9 h-9 rounded-xl bg-gradient-to-br from-navy-800 to-skysoft-600 text-white font-display font-bold text-base flex items-center justify-center shadow-soft group-hover:scale-105 transition-transform">
+            AS
+          </span>
+          <span class="font-display font-bold text-lg tracking-tight text-navy-900">
+            Alisa<span class="text-skysoft-600">.</span>
+          </span>
+        </a>
+
+        <!-- Desktop Navigation -->
+        <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-600" aria-label="Main Navigation">
+          <a href="#about" class="nav-link hover:text-skysoft-600 transition-colors py-1">About</a>
+          <a href="#skills" class="nav-link hover:text-skysoft-600 transition-colors py-1">Skills</a>
+          <a href="#journey" class="nav-link hover:text-skysoft-600 transition-colors py-1">Experience &amp; Education</a>
+          <a href="#projects" class="nav-link hover:text-skysoft-600 transition-colors py-1">Projects</a>
+          <a href="#contact" class="nav-link hover:text-skysoft-600 transition-colors py-1">Contact</a>
+        </nav>
+
+        <!-- Desktop CTA -->
+        <div class="hidden md:block">
+          <a
+            href="#contact"
+            class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-navy-900 hover:bg-navy-800 text-white text-sm font-medium shadow-soft transition-all duration-200"
+          >
+            <span>Let's Connect</span>
+            <i data-lucide="arrow-up-right" class="w-4 h-4 text-skysoft-400"></i>
+          </a>
+        </div>
+
+        <!-- Mobile Menu Button -->
+        <button
+          id="mobile-menu-btn"
+          type="button"
+          class="md:hidden inline-flex items-center justify-center p-2 rounded-xl text-navy-900 hover:bg-skysoft-100 transition-colors"
+          aria-label="Buka menu navigasi"
+          aria-expanded="false"
+          aria-controls="mobile-menu"
+        >
+          <i id="menu-icon-open" data-lucide="menu" class="w-6 h-6"></i>
+          <i id="menu-icon-close" data-lucide="x" class="w-6 h-6 hidden"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Dropdown -->
+    <div id="mobile-menu" class="md:hidden hidden bg-white/95 backdrop-blur-md border-b border-skysoft-200">
+      <div class="px-4 pt-2 pb-5 space-y-1.5 text-sm font-medium text-slate-700">
+        <a href="#about" class="mobile-nav-link block px-3.5 py-2.5 rounded-xl hover:bg-skysoft-100 hover:text-skysoft-600 transition-colors">About Me</a>
+        <a href="#skills" class="mobile-nav-link block px-3.5 py-2.5 rounded-xl hover:bg-skysoft-100 hover:text-skysoft-600 transition-colors">Skills</a>
+        <a href="#journey" class="mobile-nav-link block px-3.5 py-2.5 rounded-xl hover:bg-skysoft-100 hover:text-skysoft-600 transition-colors">Experience &amp; Education</a>
+        <a href="#projects" class="mobile-nav-link block px-3.5 py-2.5 rounded-xl hover:bg-skysoft-100 hover:text-skysoft-600 transition-colors">Portfolio / Projects</a>
+        <a href="#contact" class="mobile-nav-link block px-3.5 py-2.5 rounded-xl bg-navy-900 text-white text-center mt-2 hover:bg-navy-800 transition-colors">Contact Me</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ==================== 1. HERO SECTION ==================== -->
+    <section id="hero" class="hero-gradient pt-28 pb-20 md:pt-36 md:pb-28 relative">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="space-y-6 text-center md:text-left reveal">
+          <!-- Tagline Pill -->
+          <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/90 border border-skysoft-300/80 shadow-sm text-skysoft-600 text-xs sm:text-sm font-semibold tracking-wide">
+            <span class="w-2 h-2 rounded-full bg-skysoft-500 animate-pulse"></span>
+            <span>A Journey of Knowledge, Care &amp; Impact.</span>
+          </div>
+
+          <!-- Owner Name -->
+          <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-navy-900 leading-[1.12]">
+            Halo, saya <br class="hidden sm:inline" />
+            <span class="bg-gradient-to-r from-navy-900 via-skysoft-600 to-skysoft-500 bg-clip-text text-transparent">
+              Alisa Susanti
+            </span>
+          </h1>
+
+          <!-- Short Description -->
+          <p class="text-base sm:text-lg text-slate-600 max-w-2xl mx-auto md:mx-0 leading-relaxed">
+            Siswa <strong class="text-navy-900 font-semibold">Kelas XI RPL</strong> (Rekayasa Perangkat Lunak) di <strong class="text-navy-900 font-semibold">SMKN 2 Cipatujah</strong>, Tasikmalaya. Bersemangat merancang antarmuka web modern, membangun kode yang rapi, dan menghadirkan solusi digital yang bermanfaat.
+          </p>
+
+          <!-- Action Buttons -->
+          <div class="flex flex-col sm:flex-row items-center justify-center md:justify-start gap-4 pt-2">
+            <a
+              href="#journey"
+              class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-2xl bg-gradient-to-r from-navy-900 to-navy-700 hover:from-navy-800 hover:to-skysoft-600 text-white font-semibold text-sm shadow-soft-lg transition-all duration-300"
+            >
+              <span>Explore My Journey</span>
+              <i data-lucide="compass" class="w-4 h-4 text-skysoft-300"></i>
+            </a>
+            <a
+              href="#contact"
+              class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-2xl glass-card hover:bg-skysoft-100/80 text-navy-900 font-semibold text-sm border border-skysoft-300 transition-all duration-200"
+            >
+              <i data-lucide="mail" class="w-4 h-4 text-skysoft-600"></i>
+              <span>Contact Me</span>
+            </a>
+          </div>
+
+          <!-- Quick Highlights -->
+          <div class="pt-4 flex flex-wrap items-center justify-center md:justify-start gap-x-7 gap-y-3 text-sm text-slate-600">
+            <div class="flex items-center gap-2">
+              <i data-lucide="laptop-code" class="w-4 h-4 text-skysoft-600"></i>
+              <span>Jurusan <strong class="text-navy-900 font-semibold">Rekayasa Perangkat Lunak</strong></span>
+            </div>
+            <div class="flex items-center gap-2">
+              <i data-lucide="map-pin" class="w-4 h-4 text-skysoft-600"></i>
+              <span><strong class="text-navy-900 font-semibold">Kp. Sindangasih, Cipatujah</strong></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 2. ABOUT ME ==================== -->
+    <section id="about" class="py-20 md:py-24 bg-white">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-2xl mb-12 reveal">
+          <span class="text-xs font-bold uppercase tracking-widest text-skysoft-600">Tentang Saya</span>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold text-navy-900 mt-2">
+            Belajar, peduli, dan berkarya di dunia Rekayasa Perangkat Lunak
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <!-- Main Bio & Biodata -->
+          <div class="lg:col-span-7 space-y-5 text-slate-600 leading-relaxed reveal">
+            <p class="text-base sm:text-lg text-navy-800 font-medium">
+              Halo! Nama saya Alisa Susanti, lahir di Tasikmalaya pada 25 Januari 2009, dan saat ini menempuh pendidikan di kelas XI RPL SMKN 2 Cipatujah.
+            </p>
+            <p>
+              Sebagai pelajar jurusan Rekayasa Perangkat Lunak, saya memiliki ketertarikan besar pada pengembangan website, perancangan antarmuka (UI/UX) yang ramah pengguna, serta pemecahan masalah melalui teknologi. Bagi saya, menulis kode dan merancang tampilan adalah cara untuk menghadirkan informasi dan layanan yang lebih mudah diakses oleh siapa saja.
+            </p>
+            <p>
+              Tinggal di Kp. Sindangasih, Cipatujah membuat saya terbiasa menghargai kerja keras, kebersamaan, dan semangat berbagi ilmu—baik saat mengerjakan tugas proyek kelompok di sekolah maupun kegiatan organisasi siswa.
+            </p>
+
+            <!-- Compact Personal Biodata Grid -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+              <div class="p-3.5 rounded-2xl bg-pastel-bg border border-skysoft-200/80">
+                <p class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold">Nama Lengkap</p>
+                <p class="text-sm font-semibold text-navy-900 mt-0.5">Alisa Susanti</p>
+              </div>
+              <div class="p-3.5 rounded-2xl bg-pastel-bg border border-skysoft-200/80">
+                <p class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold">Kelas &amp; Jurusan</p>
+                <p class="text-sm font-semibold text-navy-900 mt-0.5">XI RPL — Rekayasa Perangkat Lunak</p>
+              </div>
+              <div class="p-3.5 rounded-2xl bg-pastel-bg border border-skysoft-200/80">
+                <p class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold">Tempat, Tanggal Lahir</p>
+                <p class="text-sm font-semibold text-navy-900 mt-0.5">Tasikmalaya, 25 Januari 2009</p>
+              </div>
+              <div class="p-3.5 rounded-2xl bg-pastel-bg border border-skysoft-200/80">
+                <p class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold">Alamat</p>
+                <p class="text-sm font-semibold text-navy-900 mt-0.5">Kp. Sindangasih, Cipatujah</p>
+              </div>
+            </div>
+
+            <!-- Interest Tags -->
+            <div class="pt-2 flex flex-wrap gap-2.5">
+              <span class="px-3.5 py-1.5 rounded-xl bg-pastel-blue text-navy-800 text-xs font-semibold border border-skysoft-200">
+                Web Development
+              </span>
+              <span class="px-3.5 py-1.5 rounded-xl bg-pastel-blue text-navy-800 text-xs font-semibold border border-skysoft-200">
+                UI/UX Minimalist
+              </span>
+              <span class="px-3.5 py-1.5 rounded-xl bg-pastel-blue text-navy-800 text-xs font-semibold border border-skysoft-200">
+                Database &amp; Logic
+              </span>
+              <span class="px-3.5 py-1.5 rounded-xl bg-pastel-blue text-navy-800 text-xs font-semibold border border-skysoft-200">
+                Team Collaboration
+              </span>
+            </div>
+          </div>
+
+          <!-- Highlight Cards (Education, Focus, Experience) -->
+          <div class="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-4 reveal">
+            <div class="glass-card rounded-2xl p-5 shadow-soft flex items-start gap-4">
+              <div class="w-11 h-11 rounded-xl bg-skysoft-100 text-skysoft-600 flex items-center justify-center shrink-0">
+                <i data-lucide="graduation-cap" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <h3 class="font-display font-bold text-navy-900 text-base">Latar Belakang Pendidikan</h3>
+                <p class="text-sm text-slate-600 mt-1">
+                  Siswi Kelas XI jurusan Rekayasa Perangkat Lunak di SMKN 2 Cipatujah, Kabupaten Tasikmalaya.
+                </p>
+              </div>
+            </div>
+
+            <div class="glass-card rounded-2xl p-5 shadow-soft flex items-start gap-4">
+              <div class="w-11 h-11 rounded-xl bg-skysoft-100 text-skysoft-600 flex items-center justify-center shrink-0">
+                <i data-lucide="layers" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <h3 class="font-display font-bold text-navy-900 text-base">Minat &amp; Keahlian</h3>
+                <p class="text-sm text-slate-600 mt-1">
+                  Membangun halaman web responsif dengan HTML5, CSS3, Tailwind CSS, JavaScript dasar, dan desain antarmuka.
+                </p>
+              </div>
+            </div>
+
+            <div class="glass-card rounded-2xl p-5 shadow-soft flex items-start gap-4 sm:col-span-2 lg:col-span-1">
+              <div class="w-11 h-11 rounded-xl bg-skysoft-100 text-skysoft-600 flex items-center justify-center shrink-0">
+                <i data-lucide="award" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <h3 class="font-display font-bold text-navy-900 text-base">Pengalaman Belajar &amp; Kegiatan</h3>
+                <p class="text-sm text-slate-600 mt-1">
+                  Aktif dalam proyek praktik RPL, kerja tim kelas, serta kegiatan ekstrakurikuler dan sosial di sekolah.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. SKILLS ==================== -->
+    <section id="skills" class="py-20 md:py-24 bg-pastel-bg">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12 reveal">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-widest text-skysoft-600">Keahlian</span>
+            <h2 class="font-display text-3xl sm:text-4xl font-bold text-navy-900 mt-2">
+              Kompetensi &amp; Perangkat Kerja
+            </h2>
+          </div>
+          <p class="text-sm text-slate-600 max-w-md">
+            Keterampilan yang terus saya kembangkan di bangku SMK RPL melalui praktik langsung dan proyek mandiri.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- Skill Card 1 -->
+          <div class="glass-card rounded-2xl p-6 shadow-soft hover:shadow-soft-lg transition-all duration-300 reveal" data-progress="90">
+            <div class="flex items-center justify-between mb-4">
+              <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-skysoft-200 to-skysoft-100 text-skysoft-600 flex items-center justify-center">
+                <i data-lucide="code-2" class="w-6 h-6"></i>
+              </div>
+              <span class="text-sm font-bold text-skysoft-600">90%</span>
+            </div>
+            <h3 class="font-display font-bold text-navy-900 text-lg">HTML5 &amp; CSS3</h3>
+            <p class="text-sm text-slate-600 mt-1.5 mb-4">
+              Menyusun struktur halaman web yang rapi, semantik, serta tata letak modern yang teratur.
+            </p>
+            <div class="w-full h-2 rounded-full bg-skysoft-100 overflow-hidden">
+              <div class="skill-fill h-full rounded-full bg-gradient-to-r from-skysoft-500 to-navy-800"></div>
+            </div>
+          </div>
+
+          <!-- Skill Card 2 -->
+          <div class="glass-card rounded-2xl p-6 shadow-soft hover:shadow-soft-lg transition-all duration-300 reveal" data-progress="86">
+            <div class="flex items-center justify-between mb-4">
+              <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-skysoft-200 to-skysoft-100 text-skysoft-600 flex items-center justify-center">
+                <i data-lucide="palette" class="w-6 h-6"></i>
+              </div>
+              <span class="text-sm font-bold text-skysoft-600">86%</span>
+            </div>
+            <h3 class="font-display font-bold text-navy-900 text-lg">Tailwind CSS &amp; Responsive UI</h3>
+            <p class="text-sm text-slate-600 mt-1.5 mb-4">
+              Mendesain antarmuka responsif di layar ponsel, tablet, dan desktop dengan nuansa bersih.
+            </p>
+            <div class="w-full h-2 rounded-full bg-skysoft-100 overflow-hidden">
+              <div class="skill-fill h-full rounded-full bg-gradient-to-r from-skysoft-500 to-navy-800"></div>
+            </div>
+          </div>
+
+          <!-- Skill Card 3 -->
+          <div class="glass-card rounded-2xl p-6 shadow-soft hover:shadow-soft-lg transition-all duration-300 reveal" data-progress="80">
+            <div class="flex items-center justify-between mb-4">
+              <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-skysoft-200 to-skysoft-100 text-skysoft-600 flex items-center justify-center">
+                <i data-lucide="braces" class="w-6 h-6"></i>
+              </div>
+              <span class="text-sm font-bold text-skysoft-600">80%</span>
+            </div>
+            <h3 class="font-display font-bold text-navy-900 text-lg">JavaScript Dasar</h3>
+            <p class="text-sm text-slate-600 mt-1.5 mb-4">
+              Menghadirkan interaksi halaman, navigasi dinamis, validasi sederhana, dan animasi transisi.
+            </p>
+            <div class="w-full h-2 rounded-full bg-skysoft-100 overflow-hidden">
+              <div class="skill-fill h-full rounded-full bg-gradient-to-r from-skysoft-500 to-navy-800"></div>
+            </div>
+          </div>
+
+          <!-- Skill Card 4 -->
+          <div class="glass-card rounded-2xl p-6 shadow-soft hover:shadow-soft-lg transition-all duration-300 reveal" data-progress="84">
+            <div class="flex items-center justify-between mb-4">
+              <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-skysoft-200 to-skysoft-100 text-skysoft-600 flex items-center justify-center">
+                <i data-lucide="pen-tool" class="w-6 h-6"></i>
+              </div>
+              <span class="text-sm font-bold text-skysoft-600">84%</span>
+            </div>
+            <h3 class="font-display font-bold text-navy-900 text-lg">UI/UX Wireframing</h3>
+            <p class="text-sm text-slate-600 mt-1.5 mb-4">
+              Merancang alur tampilan aplikasi dan website agar nyaman dilihat dan mudah digunakan.
+            </p>
+            <div class="w-full h-2 rounded-full bg-skysoft-100 overflow-hidden">
+              <div class="skill-fill h-full rounded-full bg-gradient-to-r from-skysoft-500 to-navy-800"></div>
+            </div>
+          </div>
+
+          <!-- Skill Card 5 -->
+          <div class="glass-card rounded-2xl p-6 shadow-soft hover:shadow-soft-lg transition-all duration-300 reveal" data-progress="78">
+            <div class="flex items-center justify-between mb-4">
+              <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-skysoft-200 to-skysoft-100 text-skysoft-600 flex items-center justify-center">
+                <i data-lucide="database" class="w-6 h-6"></i>
+              </div>
+              <span class="text-sm font-bold text-skysoft-600">78%</span>
+            </div>
+            <h3 class="font-display font-bold text-navy-900 text-lg">Basis Data &amp; Logika Pemrograman</h3>
+            <p class="text-sm text-slate-600 mt-1.5 mb-4">
+              Memahami struktur tabel relasional, perancangan ERD sederhana, serta alur logika aplikasi.
+            </p>
+            <div class="w-full h-2 rounded-full bg-skysoft-100 overflow-hidden">
+              <div class="skill-fill h-full rounded-full bg-gradient-to-r from-skysoft-500 to-navy-800"></div>
+            </div>
+          </div>
+
+          <!-- Skill Card 6 -->
+          <div class="glass-card rounded-2xl p-6 shadow-soft hover:shadow-soft-lg transition-all duration-300 reveal" data-progress="88">
+            <div class="flex items-center justify-between mb-4">
+              <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-skysoft-200 to-skysoft-100 text-skysoft-600 flex items-center justify-center">
+                <i data-lucide="users" class="w-6 h-6"></i>
+              </div>
+              <span class="text-sm font-bold text-skysoft-600">88%</span>
+            </div>
+            <h3 class="font-display font-bold text-navy-900 text-lg">Kerja Tim &amp; Komunikasi</h3>
+            <p class="text-sm text-slate-600 mt-1.5 mb-4">
+              Berkoordinasi dalam proyek kelompok sekolah, menyusun dokumentasi, dan mempresentasikan hasil.
+            </p>
+            <div class="w-full h-2 rounded-full bg-skysoft-100 overflow-hidden">
+              <div class="skill-fill h-full rounded-full bg-gradient-to-r from-skysoft-500 to-navy-800"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. EXPERIENCE & EDUCATION (TIMELINE) ==================== -->
+    <section id="journey" class="py-20 md:py-24 bg-white">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-14 reveal">
+          <span class="text-xs font-bold uppercase tracking-widest text-skysoft-600">Perjalanan</span>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold text-navy-900 mt-2">
+            Pengalaman &amp; Pendidikan
+          </h2>
+          <p class="text-sm sm:text-base text-slate-600 mt-2">
+            Tahapan belajar, kegiatan sekolah, dan persiapan praktik kerja di bidang Rekayasa Perangkat Lunak.
+          </p>
+        </div>
+
+        <!-- Modern Timeline -->
+        <div class="relative space-y-8 before:content-[''] before:absolute before:left-4 md:before:left-1/2 before:top-2 before:bottom-2 before:w-0.5 before:bg-gradient-to-b before:from-skysoft-400 before:via-skysoft-200 before:to-transparent md:before:-translate-x-1/2">
+
+          <!-- Item 1: Current Class & Project Practice -->
+          <div class="relative pl-12 md:pl-0 md:grid md:grid-cols-2 md:gap-10 items-center reveal">
+            <div class="hidden md:block text-right pr-4">
+              <span class="inline-block px-3.5 py-1 rounded-full bg-skysoft-100 text-skysoft-600 text-xs font-semibold">
+                Kelas XI • Praktik &amp; Proyek RPL
+              </span>
+            </div>
+            <!-- Dot -->
+            <div class="absolute left-2.5 md:left-1/2 top-5 md:top-1/2 w-3.5 h-3.5 rounded-full bg-skysoft-600 ring-4 ring-skysoft-100 md:-translate-x-1/2 md:-translate-y-1/2"></div>
+            <!-- Card -->
+            <div class="glass-card rounded-2xl p-6 shadow-soft">
+              <span class="md:hidden inline-block px-3 py-1 rounded-full bg-skysoft-100 text-skysoft-600 text-xs font-semibold mb-2">
+                Kelas XI • Praktik &amp; Proyek RPL
+              </span>
+              <h3 class="font-display font-bold text-navy-900 text-lg">Pelajar Jurusan Rekayasa Perangkat Lunak (XI RPL)</h3>
+              <p class="text-sm font-medium text-skysoft-600 mt-0.5">SMKN 2 Cipatujah — Tasikmalaya</p>
+              <p class="text-sm text-slate-600 mt-2.5 leading-relaxed">
+                Mempelajari pengembangan aplikasi web, perancangan antarmuka, pemrograman terstruktur, dan persiapan menghadapi praktik kerja industri / magang.
+              </p>
+            </div>
+          </div>
+
+          <!-- Item 2: Organization & School Activities -->
+          <div class="relative pl-12 md:pl-0 md:grid md:grid-cols-2 md:gap-10 items-center reveal">
+            <div class="hidden md:block text-right pr-4 order-2">
+              <span class="inline-block px-3.5 py-1 rounded-full bg-pastel-blue text-navy-800 text-xs font-semibold">
+                Kegiatan Sekolah • Organisasi &amp; Tim
+              </span>
+            </div>
+            <!-- Dot -->
+            <div class="absolute left-2.5 md:left-1/2 top-5 md:top-1/2 w-3.5 h-3.5 rounded-full bg-navy-800 ring-4 ring-skysoft-100 md:-translate-x-1/2 md:-translate-y-1/2"></div>
+            <!-- Card -->
+            <div class="glass-card rounded-2xl p-6 shadow-soft md:order-1 md:text-right">
+              <span class="md:hidden inline-block px-3 py-1 rounded-full bg-pastel-blue text-navy-800 text-xs font-semibold mb-2">
+                Kegiatan Sekolah • Organisasi &amp; Tim
+              </span>
+              <h3 class="font-display font-bold text-navy-900 text-lg">Anggota Aktif &amp; Koordinator Proyek Kelompok</h3>
+              <p class="text-sm font-medium text-skysoft-600 mt-0.5">Lingkungan Sekolah &amp; Komunitas Siswa</p>
+              <p class="text-sm text-slate-600 mt-2.5 leading-relaxed">
+                Terlibat dalam kepanitiaan kegiatan sekolah, diskusi belajar bersama teman sekelas, serta pembuatan desain dan halaman web untuk tugas kelompok.
+              </p>
+            </div>
+          </div>
+
+          <!-- Item 3: Secondary Education -->
+          <div class="relative pl-12 md:pl-0 md:grid md:grid-cols-2 md:gap-10 items-center reveal">
+            <div class="hidden md:block text-right pr-4">
+              <span class="inline-block px-3.5 py-1 rounded-full bg-skysoft-100 text-skysoft-600 text-xs font-semibold">
+                Pendidikan Menengah • Cipatujah
+              </span>
+            </div>
+            <!-- Dot -->
+            <div class="absolute left-2.5 md:left-1/2 top-5 md:top-1/2 w-3.5 h-3.5 rounded-full bg-skysoft-500 ring-4 ring-skysoft-100 md:-translate-x-1/2 md:-translate-y-1/2"></div>
+            <!-- Card -->
+            <div class="glass-card rounded-2xl p-6 shadow-soft">
+              <span class="md:hidden inline-block px-3 py-1 rounded-full bg-skysoft-100 text-skysoft-600 text-xs font-semibold mb-2">
+                Pendidikan Menengah • Cipatujah
+              </span>
+              <h3 class="font-display font-bold text-navy-900 text-lg">SMKN 2 Cipatujah</h3>
+              <p class="text-sm font-medium text-skysoft-600 mt-0.5">Kabupaten Tasikmalaya, Jawa Barat</p>
+              <p class="text-sm text-slate-600 mt-2.5 leading-relaxed">
+                Menempuh pendidikan vokasi bidang teknologi informasi dengan fokus pada kedisiplinan, keterampilan teknis perangkat lunak, dan etika kerja profesional.
+              </p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 5. PORTFOLIO / MY PROJECTS ==================== -->
+    <section id="projects" class="py-20 md:py-24 bg-pastel-bg">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12 reveal">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-widest text-skysoft-600">Portofolio</span>
+            <h2 class="font-display text-3xl sm:text-4xl font-bold text-navy-900 mt-2">
+              Proyek Pilihan
+            </h2>
+          </div>
+          <p class="text-sm text-slate-600 max-w-md">
+            Contoh proyek pembelajaran dan desain web yang menggambarkan pendekatan antarmuka bersih serta fungsional.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+          <!-- Project 1 -->
+          <article class="project-card glass-card rounded-3xl overflow-hidden shadow-soft hover:shadow-soft-lg flex flex-col reveal">
+            <div class="h-48 bg-gradient-to-br from-navy-900 via-navy-800 to-skysoft-600 p-6 flex flex-col justify-between relative overflow-hidden">
+              <div class="flex items-center justify-between z-10">
+                <span class="px-3 py-1 rounded-full bg-white/15 backdrop-blur-sm text-white text-xs font-medium">
+                  Web Sekolah &amp; UI
+                </span>
+                <i data-lucide="graduation-cap" class="w-5 h-5 text-skysoft-300"></i>
+              </div>
+              <div class="z-10">
+                <p class="text-skysoft-200 text-xs font-medium">Portal Informasi Siswa</p>
+                <h3 class="font-display font-bold text-white text-xl mt-0.5">InfoRPL Hub</h3>
+              </div>
+              <div class="absolute -right-8 -bottom-8 w-32 h-32 rounded-full bg-skysoft-400/20"></div>
+            </div>
+            <div class="p-6 flex-1 flex flex-col justify-between">
+              <p class="text-sm text-slate-600 leading-relaxed">
+                Konsep halaman informasi kelas dan jadwal kegiatan belajar siswa RPL dengan tampilan terstruktur dan mudah dibaca di ponsel.
+              </p>
+              <div class="mt-5 pt-4 border-t border-skysoft-100 flex items-center justify-between">
+                <div class="flex flex-wrap gap-1.5">
+                  <span class="px-2.5 py-0.5 rounded-md bg-skysoft-100 text-skysoft-600 text-xs font-medium">HTML5</span>
+                  <span class="px-2.5 py-0.5 rounded-md bg-skysoft-100 text-skysoft-600 text-xs font-medium">Tailwind CSS</span>
+                </div>
+                <a href="#contact" class="inline-flex items-center gap-1 text-xs font-semibold text-navy-900 hover:text-skysoft-600 transition-colors">
+                  <span>Detail</span>
+                  <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 2 -->
+          <article class="project-card glass-card rounded-3xl overflow-hidden shadow-soft hover:shadow-soft-lg flex flex-col reveal">
+            <div class="h-48 bg-gradient-to-br from-skysoft-600 via-skysoft-500 to-skysoft-300 p-6 flex flex-col justify-between relative overflow-hidden">
+              <div class="flex items-center justify-between z-10">
+                <span class="px-3 py-1 rounded-full bg-navy-900/20 backdrop-blur-sm text-white text-xs font-medium">
+                  Aplikasi Web Mini
+                </span>
+                <i data-lucide="check-square" class="w-5 h-5 text-white"></i>
+              </div>
+              <div class="z-10">
+                <p class="text-skysoft-100 text-xs font-medium">Catatan Tugas Harian</p>
+                <h3 class="font-display font-bold text-white text-xl mt-0.5">CatatPintar</h3>
+              </div>
+              <div class="absolute -left-8 -bottom-10 w-36 h-36 rounded-full bg-white/15"></div>
+            </div>
+            <div class="p-6 flex-1 flex flex-col justify-between">
+              <p class="text-sm text-slate-600 leading-relaxed">
+                Antarmuka pencatat tugas sekolah dan target belajar mingguan yang ringan dengan fokus pada keterbacaan dan kenyamanan pengguna.
+              </p>
+              <div class="mt-5 pt-4 border-t border-skysoft-100 flex items-center justify-between">
+                <div class="flex flex-wrap gap-1.5">
+                  <span class="px-2.5 py-0.5 rounded-md bg-skysoft-100 text-skysoft-600 text-xs font-medium">JavaScript</span>
+                  <span class="px-2.5 py-0.5 rounded-md bg-skysoft-100 text-skysoft-600 text-xs font-medium">UI Design</span>
+                </div>
+                <a href="#contact" class="inline-flex items-center gap-1 text-xs font-semibold text-navy-900 hover:text-skysoft-600 transition-colors">
+                  <span>Detail</span>
+                  <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 3 -->
+          <article class="project-card glass-card rounded-3xl overflow-hidden shadow-soft hover:shadow-soft-lg flex flex-col md:col-span-2 lg:col-span-1 reveal">
+            <div class="h-48 bg-gradient-to-br from-navy-800 via-skysoft-700 to-skysoft-500 p-6 flex flex-col justify-between relative overflow-hidden">
+              <div class="flex items-center justify-between z-10">
+                <span class="px-3 py-1 rounded-full bg-white/15 backdrop-blur-sm text-white text-xs font-medium">
+                  Landing Page UMKM
+                </span>
+                <i data-lucide="store" class="w-5 h-5 text-skysoft-200"></i>
+              </div>
+              <div class="z-10">
+                <p class="text-skysoft-200 text-xs font-medium">Katalog Produk Lokal</p>
+                <h3 class="font-display font-bold text-white text-xl mt-0.5">KriyaCipatujah</h3>
+              </div>
+              <div class="absolute -right-6 -top-6 w-28 h-28 rounded-full bg-skysoft-300/20"></div>
+            </div>
+            <div class="p-6 flex-1 flex flex-col justify-between">
+              <p class="text-sm text-slate-600 leading-relaxed">
+                Rancangan katalog produk lokal bernuansa biru pastel dan navy yang menampilkan informasi produk secara jelas serta tombol kontak cepat.
+              </p>
+              <div class="mt-5 pt-4 border-t border-skysoft-100 flex items-center justify-between">
+                <div class="flex flex-wrap gap-1.5">
+                  <span class="px-2.5 py-0.5 rounded-md bg-skysoft-100 text-skysoft-600 text-xs font-medium">Responsive</span>
+                  <span class="px-2.5 py-0.5 rounded-md bg-skysoft-100 text-skysoft-600 text-xs font-medium">CSS3</span>
+                </div>
+                <a href="#contact" class="inline-flex items-center gap-1 text-xs font-semibold text-navy-900 hover:text-skysoft-600 transition-colors">
+                  <span>Detail</span>
+                  <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                </a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 6. CONTACT SECTION ==================== -->
+    <section id="contact" class="py-20 md:py-24 bg-white">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="glass-card rounded-3xl p-8 sm:p-12 shadow-soft-lg border border-skysoft-200 reveal">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+            <!-- Left Info -->
+            <div class="lg:col-span-7 space-y-5">
+              <span class="text-xs font-bold uppercase tracking-widest text-skysoft-600">Kontak</span>
+              <h2 class="font-display text-3xl sm:text-4xl font-bold text-navy-900">
+                Mari terhubung &amp; berbagi inspirasi
+              </h2>
+              <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+                Silakan hubungi saya untuk diskusi seputar proyek belajar, kolaborasi tugas RPL, atau informasi lebih lanjut melalui email maupun WhatsApp.
+              </p>
+
+              <!-- Contact Details -->
+              <div class="space-y-3 pt-1">
+                <a
+                  href="mailto:alisa.susanti@example.com"
+                  class="flex items-center gap-3.5 p-3.5 rounded-2xl bg-pastel-bg hover:bg-skysoft-100/70 border border-skysoft-200/70 transition-colors group"
+                >
+                  <div class="w-10 h-10 rounded-xl bg-skysoft-100 text-skysoft-600 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
+                    <i data-lucide="mail" class="w-5 h-5"></i>
+                  </div>
+                  <div>
+                    <p class="text-xs text-slate-500 font-medium">Email</p>
+                    <p class="text-sm font-semibold text-navy-900">alisa.susanti@example.com</p>
+                  </div>
+                </a>
+
+                <div class="flex items-center gap-3.5 p-3.5 rounded-2xl bg-pastel-bg border border-skysoft-200/70">
+                  <div class="w-10 h-10 rounded-xl bg-skysoft-100 text-skysoft-600 flex items-center justify-center shrink-0">
+                    <i data-lucide="map-pin" class="w-5 h-5"></i>
+                  </div>
+                  <div>
+                    <p class="text-xs text-slate-500 font-medium">Alamat</p>
+                    <p class="text-sm font-semibold text-navy-900">Kp. Sindangasih, Cipatujah, Tasikmalaya</p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Social Links -->
+              <div class="pt-2 flex items-center gap-3">
+                <a
+                  href="https://instagram.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Instagram"
+                  class="w-10 h-10 rounded-xl bg-skysoft-100 hover:bg-navy-900 text-navy-900 hover:text-white flex items-center justify-center transition-colors"
+                >
+                  <i data-lucide="instagram" class="w-4 h-4"></i>
+                </a>
+                <a
+                  href="https://github.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="GitHub"
+                  class="w-10 h-10 rounded-xl bg-skysoft-100 hover:bg-navy-900 text-navy-900 hover:text-white flex items-center justify-center transition-colors"
+                >
+                  <i data-lucide="github" class="w-4 h-4"></i>
+                </a>
+                <a
+                  href="https://linkedin.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="LinkedIn"
+                  class="w-10 h-10 rounded-xl bg-skysoft-100 hover:bg-navy-900 text-navy-900 hover:text-white flex items-center justify-center transition-colors"
+                >
+                  <i data-lucide="linkedin" class="w-4 h-4"></i>
+                </a>
+              </div>
+            </div>
+
+            <!-- Right WhatsApp CTA Box -->
+            <div class="lg:col-span-5">
+              <div class="rounded-3xl bg-gradient-to-br from-navy-900 via-navy-800 to-skysoft-700 p-7 sm:p-8 text-white shadow-soft-lg">
+                <div class="w-12 h-12 rounded-2xl bg-white/15 flex items-center justify-center mb-5">
+                  <i data-lucide="message-circle" class="w-6 h-6 text-skysoft-300"></i>
+                </div>
+                <h3 class="font-display font-bold text-xl">Hubungi via WhatsApp</h3>
+                <p class="text-skysoft-100/85 text-sm mt-2 leading-relaxed">
+                  Kirim pesan langsung melalui WhatsApp untuk komunikasi yang cepat dan praktis.
+                </p>
+                <a
+                  href="https://wa.me/6281234567890?text=Halo%20Alisa%2C%20saya%20melihat%20website%20portofolio%20Anda."
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="mt-6 w-full inline-flex items-center justify-center gap-2.5 px-5 py-3.5 rounded-2xl bg-skysoft-400 hover:bg-skysoft-300 text-navy-900 font-bold text-sm transition-all duration-200 shadow-glow"
+                >
+                  <i data-lucide="send" class="w-4 h-4"></i>
+                  <span>Chat via WhatsApp</span>
+                </a>
+                <p class="text-[11px] text-skysoft-200/75 text-center mt-3">
+                  Ganti nomor pada tautan wa.me sesuai nomor WhatsApp aktif
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== 7. FOOTER ==================== -->
+  <footer class="bg-navy-900 text-slate-300 border-t border-navy-800">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-6">
+        <!-- Brand & Tagline -->
+        <div class="text-center sm:text-left">
+          <p class="font-display font-bold text-white text-lg">
+            Alisa Susanti<span class="text-skysoft-400">.</span>
+          </p>
+          <p class="text-xs text-slate-400 mt-1">
+            A Journey of Knowledge, Care &amp; Impact.
+          </p>
+        </div>
+
+        <!-- Social Links -->
+        <div class="flex items-center gap-4">
+          <a
+            href="https://instagram.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Instagram"
+            class="p-2.5 rounded-xl bg-navy-800 hover:bg-skysoft-600 text-slate-200 hover:text-white transition-colors"
+          >
+            <i data-lucide="instagram" class="w-4 h-4"></i>
+          </a>
+          <a
+            href="https://github.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="GitHub"
+            class="p-2.5 rounded-xl bg-navy-800 hover:bg-skysoft-600 text-slate-200 hover:text-white transition-colors"
+          >
+            <i data-lucide="github" class="w-4 h-4"></i>
+          </a>
+          <a
+            href="https://linkedin.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="LinkedIn"
+            class="p-2.5 rounded-xl bg-navy-800 hover:bg-skysoft-600 text-slate-200 hover:text-white transition-colors"
+          >
+            <i data-lucide="linkedin" class="w-4 h-4"></i>
+          </a>
+          <a
+            href="mailto:alisa.susanti@example.com"
+            aria-label="Email"
+            class="p-2.5 rounded-xl bg-navy-800 hover:bg-skysoft-600 text-slate-200 hover:text-white transition-colors"
+          >
+            <i data-lucide="mail" class="w-4 h-4"></i>
+          </a>
+        </div>
+      </div>
+
+      <div class="mt-8 pt-6 border-t border-navy-800 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-400">
+        <p>&copy; <span id="year">2026</span> Alisa Susanti. All rights reserved.</p>
+        <p>XI RPL • SMKN 2 Cipatujah</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== JAVASCRIPT ==================== -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // 1. Initialize Lucide Icons safely
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+
+      // 2. Dynamic Copyright Year
+      const yearEl = document.getElementById('year');
+      if (yearEl) {
+        yearEl.textContent = String(new Date().getFullYear());
+      }
+
+      // 3. Mobile Menu Toggle
+      const menuBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      const iconOpen = document.getElementById('menu-icon-open');
+      const iconClose = document.getElementById('menu-icon-close');
+      const mobileLinks = document.querySelectorAll('.mobile-nav-link');
+
+      const setMenuState = (isOpen) => {
+        if (!mobileMenu || !menuBtn) return;
+        mobileMenu.classList.toggle('hidden', !isOpen);
+        menuBtn.setAttribute('aria-expanded', String(isOpen));
+        if (iconOpen) iconOpen.classList.toggle('hidden', isOpen);
+        if (iconClose) iconClose.classList.toggle('hidden', !isOpen);
+      };
+
+      if (menuBtn) {
+        menuBtn.addEventListener('click', () => {
+          const isCurrentlyOpen = menuBtn.getAttribute('aria-expanded') === 'true';
+          setMenuState(!isCurrentlyOpen);
+        });
+      }
+
+      mobileLinks.forEach((link) => {
+        link.addEventListener('click', () => setMenuState(false));
+      });
+
+      // 4. Scroll Reveal & Skill Bar Animation via IntersectionObserver
+      const revealElements = document.querySelectorAll('.reveal');
+
+      const animateSkillBar = (el) => {
+        const targetWidth = el.getAttribute('data-progress');
+        const fillEl = el.querySelector('.skill-fill');
+        if (targetWidth && fillEl) {
+          fillEl.style.width = `${targetWidth}%`;
+        }
+      };
+
+      if ('IntersectionObserver' in window) {
+        const revealObserver = new IntersectionObserver(
+          (entries, observer) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                if (entry.target.hasAttribute('data-progress')) {
+                  animateSkillBar(entry.target);
+                }
+                observer.unobserve(entry.target);
+              }
+            });
+          },
+          {
+            threshold: 0.14,
+            rootMargin: '0px 0px -30px 0px',
+          }
+        );
+
+        revealElements.forEach((el) => revealObserver.observe(el));
+      } else {
+        revealElements.forEach((el) => {
+          el.classList.add('is-visible');
+          if (el.hasAttribute('data-progress')) animateSkillBar(el);
+        });
+      }
+
+      // 5. Active Navigation Highlight on Scroll
+      const sections = document.querySelectorAll('main section[id]');
+      const navLinks = document.querySelectorAll('.nav-link');
+
+      const updateActiveNav = () => {
+        const scrollPos = window.scrollY + 130;
+        let currentId = '';
+
+        sections.forEach((section) => {
+          const top = section.offsetTop;
+          const height = section.offsetHeight;
+          if (scrollPos >= top && scrollPos < top + height) {
+            currentId = section.getAttribute('id') || '';
+          }
+        });
+
+        navLinks.forEach((link) => {
+          const href = link.getAttribute('href') || '';
+          const isMatch = currentId && href === `#${currentId}`;
+          link.classList.toggle('active', Boolean(isMatch));
+        });
+      };
+
+      window.addEventListener('scroll', updateActiveNav, { passive: true });
+      updateActiveNav();
+    });
+  </script>
+</body>
+</html>
